@@ -40,7 +40,7 @@ body{padding-bottom:30px}.studiohead{display:flex;align-items:center;justify-con
 <div class="workspace"><p class="notice">This dashboard reads data saved in this browser on this site. Revenue includes recorded payments only.</p>
 <section id="overview" class="pagepanel"><div class="eyebrow">Studio overview</div><h2>Studio dashboard</h2><div class="metrics" id="metrics"></div><div class="glass panel"><h3>Recent appointments</h3><div id="recent" class="tablewrap"></div></div></section>
 <section id="analytics" class="pagepanel hidden"><div class="eyebrow">Performance</div><h2>Analytics</h2><div class="filters"><label>Period <select id="period"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="year">This year</option></select></label></div><div class="metrics" id="analyticsMetrics"></div><div class="chartgrid"><div class="glass panel"><h3>Service usage</h3><p class="notice">Share of appointments in the selected period.</p><div id="serviceChart"></div></div><div class="glass panel"><h3>Appointment outcomes</h3><div id="statusChart"></div></div></div><div class="glass panel pagepanel"><h3>Service revenue</h3><div id="revenueChart"></div></div></section>
-<section id="appointments" class="pagepanel hidden"><div class="eyebrow">Booking management</div><h2>Appointments</h2><div class="filters"><select id="statusFilter" aria-label="Filter appointments"><option value="all">All statuses</option><option>Requested</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div><div class="glass panel tablewrap" id="appointmentTable"></div></section>
+<section id="appointments" class="pagepanel hidden"><div class="eyebrow">Booking management</div><h2>Appointments</h2><div class="filters"><select id="statusFilter" aria-label="Filter appointments"><option value="all">All statuses</option><option>Requested</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div><div class="glass panel tablewrap" id="appointmentTable"></div><div class="glass panel pagepanel"><h3>Referral rewards</h3><div id="referralRewards"></div></div></section>
 <section id="settings" class="pagepanel hidden"><div class="eyebrow">Studio preferences</div><h2>Settings</h2><div class="glass panel"><div class="settingrow"><strong>Auto confirm available slots</strong><input type="checkbox" id="autoConfirm"></div><p>Monday–Friday, 10:00–18:00. Weekends and holidays closed.</p><label class="field">Federal state<select id="region"></select></label><label class="field">Additional closure dates (YYYY-MM-DD)<input id="closures"></label><button class="primary" id="saveSettings">Save schedule</button><p id="settingStatus" class="status"></p><details><summary>Upcoming holidays</summary><div id="holidayList"></div></details></div></section>
 </div></div>
 <div id="paymentOverlay" class="overlay hidden"><div class="glass dialog"><h2>Record payment</h2><form id="paymentForm"><label class="field">Amount received (€)<input id="amount" type="number" min="0" step="0.01" required></label><div class="actions"><button class="primary">Save payment</button><button type="button" id="cancelPayment">Cancel</button></div></form></div></div>
@@ -181,11 +181,17 @@ function render(){
  let statuses=['Requested','Confirmed','Completed','Cancelled'].map(x=>[x,rows.filter(b=>b.status===x).length]);bars('statusChart',statuses,rows.length,percent);
  let revenue=services.map(s=>[s.name,amount(rows.filter(b=>b.service===s.id))]);bars('revenueChart',revenue,amount(rows),money);
  $('autoConfirm').checked=!!data.settings.autoConfirm;
+ let rewards=data.referralRewards||[];$('referralRewards').innerHTML=rewards.length?rewards.map((r,i)=>'<div class="entry">Free nail art · '+esc(r.code)+' · '+(r.redeemed?'Redeemed':'Available')+(r.redeemed?'':' <button data-redeem="'+i+'">Mark redeemed</button>')+'</div>').join(''):'<p class="muted">No referral rewards yet.</p>';
+ $('referralRewards').querySelectorAll('[data-redeem]').forEach(btn=>btn.onclick=()=>{data.referralRewards[Number(btn.dataset.redeem)].redeemed=true;save()});
 }
 function act(id,action){
  let b=data.bookings.find(x=>x.id===id);if(!b)return;
  if(action==='pay'){paymentId=id;$('amount').value=Number.isFinite(b.paidAmount)?b.paidAmount:(b.price??serviceOf(b)?.price??0);$('paymentOverlay').classList.remove('hidden');return}
  if(action==='confirm'&&!available(b.date,b.time,b.service,b.id)){alert('This slot is closed or no longer available.');return}
+ if(action==='complete'&&b.status!=='Completed'&&b.discount===0.2&&b.ref&&data.member?.code===b.ref){
+ data.referralRewards=data.referralRewards||[];
+ if(!data.referralRewards.some(r=>r.bookingId===b.id))data.referralRewards.push({bookingId:b.id,code:b.ref,redeemed:false});
+ }
  b.status=({confirm:'Confirmed',complete:'Completed',cancel:'Cancelled'})[action];save()
 }
 $('paymentForm').onsubmit=e=>{e.preventDefault();let b=data.bookings.find(x=>x.id===paymentId);if(b){b.paidAmount=Number($('amount').value);save()}$('paymentOverlay').classList.add('hidden')};
