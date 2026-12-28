@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#674357"><title>Lumé Studio Analytics</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#382a35;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 5% 10%,#eac0cc,transparent 37%),radial-gradient(ellipse at 90% 15%,#d1c1e1,transparent 40%),linear-gradient(135deg,#fcf0e9,#efe1eb 65%,#f8e9df);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #84536d;outline-offset:3px}header,main,footer{max-width:1250px;margin:auto;padding-left:clamp(16px,5vw,65px);padding-right:clamp(16px,5vw,65px)}header{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;border-bottom:1px solid #ffffff9e;gap:12px}.brand{font:34px Georgia,serif;letter-spacing:1px;line-height:1}.brand small{display:block;font:10px sans-serif;letter-spacing:3px;color:#78596b;margin-top:5px}nav,.actions,.chips{display:flex;gap:9px;align-items:center;flex-wrap:wrap}button,.btn{border:1px solid #fff9;border-radius:30px;background:#ffffff75;color:#624358;padding:10px 17px;font-weight:600;backdrop-filter:blur(15px)}button.primary{background:linear-gradient(125deg,#614054,#a3657e);color:white;box-shadow:0 6px 18px #82536c33}.glass{background:linear-gradient(130deg,#ffffffb8,#ffffff62);border:1px solid #ffffffd9;border-radius:25px;box-shadow:0 15px 40px #76556a21;backdrop-filter:blur(22px)}.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:16px;padding:35px 0}.eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;font-weight:750;color:#805a70}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(49px,6.6vw,92px);line-height:.98;letter-spacing:-.065em;margin:15px 0}h1 em{color:#98667e;font-weight:400}h2{font-size:clamp(29px,3.5vw,46px);letter-spacing:-1.6px;line-height:1.1}h3{font-size:23px}.muted{color:#705c69}.heroart svg{width:100%;height:auto;max-height:300px;display:block}.section{padding:20px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}.sectionhead h2{margin:5px 0}.chips{margin:14px 0}.chips button.active{background:#69465b;color:white}.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{padding:18px;display:flex;flex-direction:column;gap:8px}.visual{height:100px;border-radius:15px;background:radial-gradient(ellipse at 25% 15%,#fff5ee,#d4adbe);display:grid;place-items:center;color:#8d6078;font:48px Georgia,serif}.service:nth-child(3n+2) .visual{background:radial-gradient(ellipse at 25% 15%,#fdf4ff,#b9a5d0)}.service:nth-child(3n) .visual{background:radial-gradient(ellipse at 25% 15%,#fff5e3,#dfb8ad)}.service .meta{font-size:13px;color:#745e6d}.service button{margin-top:auto}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:22px}.card{background:linear-gradient(130deg,#50344a,#98657e);color:#fff3e8;border:1px solid #e8c9bc;border-radius:19px;padding:22px;margin:12px 0;position:relative;overflow:hidden}.card:after{content:"";position:absolute;right:-50px;top:-85px;width:180px;height:180px;border:1px solid #ffffff66;border-radius:50%;box-shadow:0 0 0 15px #ffffff18,0 0 0 16px #ffffff55,0 0 0 30px #ffffff18,0 0 0 31px #ffffff55;pointer-events:none}.stamps{letter-spacing:4px;font-size:20px;margin:12px 0}.log{height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:#ffffff40;padding:12px;border-radius:14px;margin:12px 0}.bubble{background:#ffffffa8;padding:8px 12px;border-radius:13px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.me{align-self:flex-end;background:#e3c2d4}.overlay{position:fixed;inset:0;background:#3c283b66;backdrop-filter:blur(5px);display:grid;place-items:center;padding:12px;z-index:5}.dialog{width:min(490px,100%);max-height:92vh;overflow:auto;padding:24px;background:#f8edf1}.close{float:right;padding:4px 12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:15px 0}.field{display:grid;gap:4px;font-size:13px;font-weight:600;color:#614859}.full{grid-column:1/-1}input,select{min-width:0;width:100%;border:1px solid #d5bdc9;background:#ffffffba;color:#392c37;border-radius:11px;padding:10px}input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:#83526b}.check{display:flex;align-items:start;gap:8px;font-size:13px;margin:12px 0}.hidden{display:none!important}.history{display:grid;gap:8px;margin:12px 0}.entry{background:#ffffff83;padding:12px;border-radius:12px}.notice{font-size:12px;color:#705b69;margin-top:10px}.status{font-size:13px;margin-top:8px;color:#72405b}.row{display:flex;gap:8px;align-items:center}.row input{flex:1}footer{padding-top:18px;padding-bottom:25px;color:#705c69;font-size:12px}.text{background:none;border:0;padding:4px;text-decoration:underline}.terms{font-size:13px}.terms p{margin:8px 0}.terms h3{font-size:19px;margin-top:14px}@media(max-width:800px){nav button:not(.primary){padding:8px 11px;font-size:12px}.catalog{grid-template-columns:repeat(2,1fr)}.hero{padding:20px 0}.split{grid-template-columns:1fr}}@media(max-width:590px){header{flex-wrap:wrap}.hero{grid-template-columns:1fr}.heroart{max-height:180px;overflow:hidden}.heroart svg{height:180px}.catalog{gap:8px}.service,.panel{padding:13px}.visual{height:70px}.service h3{font-size:19px}nav{gap:4px}.fields{gap:8px}}
+</style><style>
+/* Responsive booking and account controls */
+header{position:sticky;top:0;z-index:3;background:#f4e7efdc;backdrop-filter:blur(20px)}
+section[id],div[id="club"],div[id="concierge"]{scroll-margin-top:125px}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field,input,select{min-width:0;max-width:100%}
+input[type=date],select{width:100%;min-height:44px}
+.dialog{width:min(540px,100%);min-width:0;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+.account{position:relative}
+.account summary{list-style:none;border:1px solid #fff9;border-radius:28px;background:#ffffff75;color:#624358;padding:10px 15px;cursor:pointer;font-weight:600;white-space:nowrap}
+.account summary::-webkit-details-marker{display:none}
+.account .accountmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:4;display:grid;gap:6px;min-width:190px;padding:12px;background:#f8edf1;border:1px solid #fff;border-radius:17px;box-shadow:0 12px 30px #76556a33}
+.accountmenu button{text-align:left}
+.studiooverlay{z-index:7}
+.studiooverlay .dialog{width:min(720px,100%)}
+.settingrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.settingrow input[type=checkbox]{width:22px;height:22px}
+header nav{justify-content:flex-end}
+@media(min-width:700px) and (max-width:1100px){
+ header{padding-left:22px;padding-right:22px}
+ .dialog{width:min(540px,calc(100vw - 48px))}
+ .fields{gap:14px}
+}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}.account .accountmenu{right:0}}
+</style><style>
+body{padding-bottom:30px}.studiohead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 4%;background:#f4e7efef;border-bottom:1px solid white;position:sticky;top:0;z-index:3;backdrop-filter:blur(20px)}
+.studiohead .brand{font-size:27px}.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:24px 4%}
+.sidebar{padding:18px;align-self:start;position:sticky;top:100px;display:grid;gap:8px}.sidebar button{text-align:left}.sidebar button.active{background:#69465b;color:white}
+.workspace{min-width:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.metric{padding:18px}.metric strong{display:block;font:32px Georgia,serif;margin:7px 0}.metric small{color:#705c69}
+.chartrow{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 45px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.track{height:12px;border-radius:20px;background:#d9c7d2;overflow:hidden}.track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#99607d,#b893be)}
+.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:11px 8px;border-bottom:1px solid #d7c6d0;white-space:nowrap}th{color:#79596c}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}.filters select{width:auto}.hidden{display:none!important}.settingrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.settingrow input{width:22px;height:22px}.pagepanel{margin-top:14px}.notice{font-size:13px}.sidebar small{color:#705c69}
+@media(max-width:1000px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:175px minmax(0,1fr);gap:12px}.chartgrid{grid-template-columns:1fr}}
+@media(max-width:700px){.layout{display:block;padding:12px}.sidebar{position:static;display:flex;flex-wrap:wrap;margin-bottom:15px}.studiohead{position:static}.metric{padding:12px}.metric strong{font-size:26px}}
+</style></head>
+<body><div class="studiohead"><div class="brand">Lumé <small>STUDIO WORKSPACE</small></div><a class="btn" href="../">Customer website ↗</a></div>
+<div class="layout"><aside class="glass sidebar"><div class="eyebrow">Studio account</div><button data-page="overview">Overview</button><button data-page="analytics">View analytics</button><button data-page="appointments">Appointments</button><button data-page="settings">Studio settings</button><small>Local demo workspace</small></aside>
+<div class="workspace"><p class="notice">This dashboard reads data saved in this browser on this site. Revenue includes recorded payments only.</p>
+<section id="overview" class="pagepanel"><div class="eyebrow">Studio overview</div><h2>Studio dashboard</h2><div class="metrics" id="metrics"></div><div class="glass panel"><h3>Recent appointments</h3><div id="recent" class="tablewrap"></div></div></section>
+<section id="analytics" class="pagepanel hidden"><div class="eyebrow">Performance</div><h2>Analytics</h2><div class="filters"><label>Period <select id="period"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="year">This year</option></select></label></div><div class="metrics" id="analyticsMetrics"></div><div class="chartgrid"><div class="glass panel"><h3>Service usage</h3><p class="notice">Share of appointments in the selected period.</p><div id="serviceChart"></div></div><div class="glass panel"><h3>Appointment outcomes</h3><div id="statusChart"></div></div></div><div class="glass panel pagepanel"><h3>Service revenue</h3><div id="revenueChart"></div></div></section>
+<section id="appointments" class="pagepanel hidden"><div class="eyebrow">Booking management</div><h2>Appointments</h2><div class="filters"><select id="statusFilter" aria-label="Filter appointments"><option value="all">All statuses</option><option>Requested</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div><div class="glass panel tablewrap" id="appointmentTable"></div></section>
+<section id="settings" class="pagepanel hidden"><div class="eyebrow">Studio preferences</div><h2>Settings</h2><div class="glass panel"><div class="settingrow"><strong>Auto confirm available slots</strong><input type="checkbox" id="autoConfirm"></div><p>Monday–Friday, 10:00–18:00. Weekends and holidays closed.</p><label class="field">Federal state<select id="region"></select></label><label class="field">Additional closure dates (YYYY-MM-DD)<input id="closures"></label><button class="primary" id="saveSettings">Save schedule</button><p id="settingStatus" class="status"></p><details><summary>Upcoming holidays</summary><div id="holidayList"></div></details></div></section>
+</div></div>
+<div id="paymentOverlay" class="overlay hidden"><div class="glass dialog"><h2>Record payment</h2><form id="paymentForm"><label class="field">Amount received (€)<input id="amount" type="number" min="0" step="0.01" required></label><div class="actions"><button class="primary">Save payment</button><button type="button" id="cancelPayment">Cancel</button></div></form></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const config={salon:'Lumé Beauty Club',whatsapp:'',operator:'[Salon legal name]',address:'[Postal address, Germany]',contact:'[Contact email]'};
+const services=[
+{id:'manicure',cat:'Nails',name:'Gel manicure',min:60,price:55,icon:'✧'},
+{id:'pedicure',cat:'Nails',name:'Spa pedicure',min:75,price:65,icon:'◈'},
+{id:'nailart',cat:'Nails',name:'Nail art',min:30,price:25,icon:'✦'},
+{id:'lashes',cat:'Brows & lashes',name:'Lash lift',min:60,price:60,icon:'❧'},
+{id:'brows',cat:'Brows & lashes',name:'Brow shaping',min:30,price:30,icon:'⌁'},
+{id:'facial',cat:'Spa',name:'Signature facial',min:75,price:85,icon:'✿'},
+{id:'hair',cat:'Hair',name:'Hair styling',min:60,price:55,icon:'≋'},
+{id:'makeup',cat:'Makeup',name:'Occasion makeup',min:60,price:70,icon:'◇'}];
+
+const categories=['All','Nails','Brows & lashes','Spa','Hair','Makeup'];
+const storage='lume-premium-demo-v1';
+let data={member:null,bookings:[]};try{data=JSON.parse(localStorage.getItem(storage))||data}catch{}
+if(!data.lastBookingEmail&&data.bookings.length){data.lastBookingEmail=String(data.bookings[data.bookings.length-1].email||'').trim().toLowerCase()}
+const states={BW:'Baden-Württemberg',BY:'Bayern',BE:'Berlin',BB:'Brandenburg',HB:'Bremen',HH:'Hamburg',HE:'Hessen',MV:'Mecklenburg-Vorpommern',NI:'Niedersachsen',NW:'Nordrhein-Westfalen',RP:'Rheinland-Pfalz',SL:'Saarland',SN:'Sachsen',ST:'Sachsen-Anhalt',SH:'Schleswig-Holstein',TH:'Thüringen'};
+data.settings={autoConfirm:false,region:'BE',closures:[],...(data.settings||{})};
+function easter(year){
+ let a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;
+ return new Date(Date.UTC(year,month-1,day))
+}
+function shifted(d,n){let x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function holidays(y,region=data.settings.region){
+ let out={},add=(d,n)=>{out[d]=n},fixed=(md,n)=>add(y+'-'+md,n),e=easter(y),move=(n,name)=>add(shifted(e,n),name);
+ fixed('01-01','Neujahr');move(-2,'Karfreitag');move(1,'Ostermontag');fixed('05-01','Tag der Arbeit');move(39,'Christi Himmelfahrt');move(50,'Pfingstmontag');fixed('10-03','Tag der Deutschen Einheit');fixed('12-25','1. Weihnachtstag');fixed('12-26','2. Weihnachtstag');
+ if(['BW','BY','ST'].includes(region))fixed('01-06','Heilige Drei Könige');
+ if(['BE','MV'].includes(region))fixed('03-08','Internationaler Frauentag');
+ if(['BW','BY','HE','NW','RP','SL'].includes(region))move(60,'Fronleichnam');
+ if(['BB'].includes(region)){move(0,'Ostersonntag');move(49,'Pfingstsonntag')}
+ if(['BB','HB','HH','MV','NI','SN','ST','SH','TH'].includes(region))fixed('10-31','Reformationstag');
+ if(['BW','BY','NW','RP','SL'].includes(region))fixed('11-01','Allerheiligen');
+ if(region==='SL')fixed('08-15','Mariä Himmelfahrt');
+ if(region==='TH')fixed('09-20','Weltkindertag');
+ if(region==='SN'){let d=new Date(Date.UTC(y,10,22));while(d.getUTCDay()!==3)d.setUTCDate(d.getUTCDate()-1);add(shifted(d,0),'Buß- und Bettag')}
+ (data.settings.closures||[]).filter(d=>d.startsWith(y+'-')).forEach(d=>add(d,'Additional closure'));
+ return out
+}
+function closedReason(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return 'Invalid date';
+ let d=new Date(date+'T12:00:00Z');if(isNaN(d.getTime()))return 'Invalid date';
+ let holiday=holidays(Number(date.slice(0,4)))[date];if(holiday)return holiday;
+ return [0,6].includes(d.getUTCDay())?'Weekend closure':''
+}
+function berlinNow(){
+ let parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ return parts.replace(' ','T').slice(0,16)
+}
+function available(date,time,service,ignoreId=''){
+ let svc=services.find(x=>x.id===service);if(!svc||closedReason(date)||!/^\d{2}:\d{2}$/.test(time)||date+'T'+time<=berlinNow())return false;
+ let start=Number(time.slice(0,2))*60+Number(time.slice(3));if(start<600||start+svc.min>1080||start%30!==0)return false;
+ return !data.bookings.some(b=>{if(b.id===ignoreId||b.date!==date||b.status==='Cancelled')return false;let other=services.find(x=>x.id===b.service);if(!other)return false;let n=Number(b.time.slice(0,2))*60+Number(b.time.slice(3));return start<n+other.min&&start+svc.min>n})
+}
+function accountAction(action){$('account').open=false;if(action==='profile')profile();else if(action==='bookings')upcoming();else go('club')}
+function profile(){
+ let m=data.profile||data.member||{},email=m.email||data.lastBookingEmail||'';
+ modal('<div class="eyebrow">My Account</div><h2>Personal profile</h2><p class="muted">Edit your contact details and personal information.</p><form id="profileform"><div class="fields"><label class="field full">Full name<input name="name" required maxlength="70" value="'+esc(m.name||'')+'"></label><label class="field full">Email<input name="email" type="email" required maxlength="120" value="'+esc(email)+'"></label><label class="field full">Phone<input name="phone" type="tel" maxlength="25" value="'+esc(m.phone||'')+'"></label><label class="field">Age (optional)<input name="age" type="number" min="18" max="120" value="'+esc(m.age||'')+'"></label><label class="field">Gender (optional)<select name="gender">'+['','Woman','Man','Non-binary','Self-described'].map(v=>'<option value="'+esc(v)+'" '+(v===(m.gender||'')?'selected':'')+'>'+esc(v||'Prefer not to say')+'</option>').join('')+'</select></label></div><button class="primary">Save profile</button><p class="status" id="profilestatus"></p></form>');
+ $('profileform').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),oldEmail=String(m.email||email).trim().toLowerCase();f.name=f.name.trim();f.email=f.email.trim().toLowerCase();if(!f.name)return;
+ data.profile=f;if(data.member){Object.assign(data.member,f)}if(oldEmail){data.bookings.forEach(b=>{if(String(b.email||'').trim().toLowerCase()===oldEmail){b.email=f.email;b.name=f.name}});if(data.lastBookingEmail===oldEmail)data.lastBookingEmail=f.email}
+ save();$('profilestatus').textContent='Profile saved on this browser.'};
+}
+function renderAccount(){
+ let m=data.profile||data.member||{};$('accountName').textContent=m.name||'Personal profile';$('accountEmail').textContent=m.email||data.lastBookingEmail||'Add your details';
+}
+function easter(year){
+ let a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;
+ return new Date(Date.UTC(year,month-1,day))
+}
+function shifted(d,n){let x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function holidays(y,region=data.settings.region){
+ let out={},add=(d,n)=>{out[d]=n},fixed=(md,n)=>add(y+'-'+md,n),e=easter(y),move=(n,name)=>add(shifted(e,n),name);
+ fixed('01-01','Neujahr');move(-2,'Karfreitag');move(1,'Ostermontag');fixed('05-01','Tag der Arbeit');move(39,'Christi Himmelfahrt');move(50,'Pfingstmontag');fixed('10-03','Tag der Deutschen Einheit');fixed('12-25','1. Weihnachtstag');fixed('12-26','2. Weihnachtstag');
+ if(['BW','BY','ST'].includes(region))fixed('01-06','Heilige Drei Könige');
+ if(['BE','MV'].includes(region))fixed('03-08','Internationaler Frauentag');
+ if(['BW','BY','HE','NW','RP','SL'].includes(region))move(60,'Fronleichnam');
+ if(['BB'].includes(region)){move(0,'Ostersonntag');move(49,'Pfingstsonntag')}
+ if(['BB','HB','HH','MV','NI','SN','ST','SH','TH'].includes(region))fixed('10-31','Reformationstag');
+ if(['BW','BY','NW','RP','SL'].includes(region))fixed('11-01','Allerheiligen');
+ if(region==='SL')fixed('08-15','Mariä Himmelfahrt');
+ if(region==='TH')fixed('09-20','Weltkindertag');
+ if(region==='SN'){let d=new Date(Date.UTC(y,10,22));while(d.getUTCDay()!==3)d.setUTCDate(d.getUTCDate()-1);add(shifted(d,0),'Buß- und Bettag')}
+ (data.settings.closures||[]).filter(d=>d.startsWith(y+'-')).forEach(d=>add(d,'Additional closure'));
+ return out
+}
+function closedReason(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return 'Invalid date';
+ let d=new Date(date+'T12:00:00Z');if(isNaN(d.getTime()))return 'Invalid date';
+ let holiday=holidays(Number(date.slice(0,4)))[date];if(holiday)return holiday;
+ return [0,6].includes(d.getUTCDay())?'Weekend closure':''
+}
+function berlinNow(){
+ let parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ return parts.replace(' ','T').slice(0,16)
+}
+function available(date,time,service,ignoreId=''){
+ let svc=services.find(x=>x.id===service);if(!svc||closedReason(date)||!/^\d{2}:\d{2}$/.test(time)||date+'T'+time<=berlinNow())return false;
+ let start=Number(time.slice(0,2))*60+Number(time.slice(3));if(start<600||start+svc.min>1080||start%30!==0)return false;
+ return !data.bookings.some(b=>{if(b.id===ignoreId||b.date!==date||b.status==='Cancelled')return false;let other=services.find(x=>x.id===b.service);if(!other)return false;let n=Number(b.time.slice(0,2))*60+Number(b.time.slice(3));return start<n+other.min&&start+svc.min>n})
+}
+
+function save(){localStorage.setItem(storage,JSON.stringify(data));render()}
+const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n||0);
+const serviceOf=b=>services.find(s=>s.id===b.service);
+const paid=b=>b.status==='Completed'&&Number.isFinite(b.paidAmount)?b.paidAmount:0;
+const amount=rows=>rows.reduce((n,b)=>n+paid(b),0);
+function filtered(){
+ let p=$('period').value,today=berlinNow().slice(0,10),cut=new Date(today+'T12:00:00Z');
+ if(p==='all')return data.bookings;
+ if(p==='year')return data.bookings.filter(b=>b.date.startsWith(today.slice(0,4)));
+ cut.setUTCDate(cut.getUTCDate()-Number(p)+1);let from=cut.toISOString().slice(0,10);
+ return data.bookings.filter(b=>b.date>=from&&b.date<=today)
+}
+function metrics(rows){
+ let customers=new Set(rows.map(b=>String(b.email||'').trim().toLowerCase()).filter(Boolean)).size;
+ let cancelled=rows.filter(b=>b.status==='Cancelled').length;
+ return [['Members signed up',data.member?1:0,'Total saved memberships'],['Appointments',rows.length,customers+' unique booking customers'],['Cancellations',cancelled,(rows.length?Math.round(cancelled/rows.length*100):0)+'% of appointments'],['Revenue received',money(amount(rows)),'Recorded payments']].map(([label,v,sub])=>'<div class="glass metric"><div class="eyebrow">'+label+'</div><strong>'+esc(v)+'</strong><small>'+esc(sub)+'</small></div>').join('')
+}
+function bars(id,items,total,format){
+ $(id).innerHTML=items.map(([label,n])=>'<div class="chartrow"><span>'+esc(label)+'</span><div class="track"><span style="width:'+(total?Math.min(100,n/total*100):0)+'%"></span></div><strong>'+esc(format(n,total))+'</strong></div>').join('')
+}
+const percent=(n,total)=>(total?Math.round(n/total*100):0)+'%';
+function table(rows,actions=false){
+ if(!rows.length)return '<p class="muted">No appointments in this view.</p>';
+ return '<table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Status</th><th>Paid</th>'+(actions?'<th>Actions</th>':'')+'</tr></thead><tbody>'+rows.map(b=>'<tr><td>'+esc(b.date)+' '+esc(b.time)+'</td><td>'+esc(b.name||'Guest')+'</td><td>'+esc(serviceOf(b)?.name||b.service)+'</td><td>'+esc(b.status)+'</td><td>'+money(paid(b))+'</td>'+(actions?'<td><div class="actions">'+(b.status==='Requested'?'<button data-action="confirm" data-id="'+esc(b.id)+'">Confirm</button>':'')+(['Requested','Confirmed'].includes(b.status)?'<button data-action="complete" data-id="'+esc(b.id)+'">Complete</button><button data-action="cancel" data-id="'+esc(b.id)+'">Cancel</button>':'')+(b.status==='Completed'?'<button data-action="pay" data-id="'+esc(b.id)+'">Record payment</button>':'')+'</div></td>':'')+'</tr>').join('')+'</tbody></table>'
+}
+let paymentId='';
+function render(){
+ let rows=filtered(),all=data.bookings.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ $('metrics').innerHTML=metrics(data.bookings);$('analyticsMetrics').innerHTML=metrics(rows);$('recent').innerHTML=table(all.slice(0,8));
+ let filter=$('statusFilter').value;$('appointmentTable').innerHTML=table(all.filter(b=>filter==='all'||b.status===filter),true);
+ $('appointmentTable').querySelectorAll('[data-action]').forEach(btn=>btn.onclick=()=>act(btn.dataset.id,btn.dataset.action));
+ let counts=services.map(s=>[s.name,rows.filter(b=>b.service===s.id).length]);bars('serviceChart',counts,rows.length,percent);
+ let statuses=['Requested','Confirmed','Completed','Cancelled'].map(x=>[x,rows.filter(b=>b.status===x).length]);bars('statusChart',statuses,rows.length,percent);
+ let revenue=services.map(s=>[s.name,amount(rows.filter(b=>b.service===s.id))]);bars('revenueChart',revenue,amount(rows),money);
+ $('autoConfirm').checked=!!data.settings.autoConfirm;
+}
+function act(id,action){
+ let b=data.bookings.find(x=>x.id===id);if(!b)return;
+ if(action==='pay'){paymentId=id;$('amount').value=Number.isFinite(b.paidAmount)?b.paidAmount:(b.price??serviceOf(b)?.price??0);$('paymentOverlay').classList.remove('hidden');return}
+ if(action==='confirm'&&!available(b.date,b.time,b.service,b.id)){alert('This slot is closed or no longer available.');return}
+ b.status=({confirm:'Confirmed',complete:'Completed',cancel:'Cancelled'})[action];save()
+}
+$('paymentForm').onsubmit=e=>{e.preventDefault();let b=data.bookings.find(x=>x.id===paymentId);if(b){b.paidAmount=Number($('amount').value);save()}$('paymentOverlay').classList.add('hidden')};
+$('cancelPayment').onclick=()=>$('paymentOverlay').classList.add('hidden');
+function page(id){['overview','analytics','appointments','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));location.hash=id;render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+$('period').onchange=render;$('statusFilter').onchange=render;
+$('autoConfirm').onchange=()=>{data.settings.autoConfirm=$('autoConfirm').checked;save()};
+$('region').innerHTML=Object.entries(states).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+$('region').value=data.settings.region;$('closures').value=data.settings.closures.join(', ');
+function showHolidays(){let y=Number(berlinNow().slice(0,4)),today=berlinNow().slice(0,10);$('holidayList').innerHTML=[y,y+1].flatMap(n=>Object.entries(holidays(n)).filter(([d])=>d>=today).sort(([a],[b])=>a.localeCompare(b)).map(([d,n])=>'<p>'+esc(d)+' · '+esc(n)+'</p>')).join('')}
+$('saveSettings').onclick=()=>{let dates=$('closures').value.split(',').map(x=>x.trim()).filter(Boolean);if(dates.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(new Date(d+'T12:00:00Z').getTime())||new Date(d+'T12:00:00Z').toISOString().slice(0,10)!==d)){$('settingStatus').textContent='Enter valid dates.';return}data.settings.region=$('region').value;data.settings.closures=dates;save();showHolidays();$('settingStatus').textContent='Schedule saved.'};
+window.addEventListener('storage',e=>{if(e.key===storage&&e.newValue){try{data=JSON.parse(e.newValue);render()}catch{}}});
+window.addEventListener('hashchange',()=>{let id=location.hash.slice(1);if(['overview','analytics','appointments','settings'].includes(id)&&$(id).classList.contains('hidden'))page(id)});
+showHolidays();page(['overview','analytics','appointments','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'overview');
+</script></body></html>

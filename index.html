@@ -26,7 +26,7 @@ header nav{justify-content:flex-end}
 }
 @media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}.account .accountmenu{right:0}}
 </style></head><body>
-<header><div class="brand">Lumé<small>BEAUTY CLUB</small></div><nav><button onclick="go('services')">Services</button><button onclick="go('club')">Membership</button><button onclick="upcoming()">My bookings</button><button onclick="go('concierge')">Concierge</button><button class="primary" onclick="book()">Book a visit ↗</button><details class="account" id="account"><summary>My Account ⋯</summary><div class="accountmenu"><strong id="accountName">Personal profile</strong><small id="accountEmail"></small><button onclick="accountAction(&quot;profile&quot;)">View and edit profile</button><button onclick="accountAction(&quot;studio&quot;)">Switch to Studio Account</button></div></details></nav></header>
+<header><div class="brand">Lumé<small>BEAUTY CLUB</small></div><nav><button onclick="go('services')">Services</button><button onclick="go('club')">Membership</button><button onclick="upcoming()">My bookings</button><button onclick="go('concierge')">Concierge</button><button class="primary" onclick="book()">Book a visit ↗</button><details class="account" id="account"><summary>My Account ⋯</summary><div class="accountmenu"><strong id="accountName">Personal profile</strong><small id="accountEmail"></small><button onclick="accountAction(&quot;profile&quot;)">View and edit profile</button></div></details></nav></header>
 <main><section class="hero"><div><div class="eyebrow">The beauty atelier · Berlin</div><h1>Your beauty,<br><em>elevated.</em></h1><p class="muted">Discover treatments, reserve your next visit and enjoy the privileges of the Lumé club.</p><div class="actions" style="margin-top:16px"><button class="primary" onclick="book()">Find a treatment</button><button onclick="join()">Become a member</button></div></div><div class="heroart" id="heroart"><svg viewBox="0 0 500 260" role="presentation" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="glassRose" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#fff5ed" stop-opacity=".85"/><stop offset=".13" stop-color="#ebc6cb"/><stop offset=".4" stop-color="#b46c87"/><stop offset=".7" stop-color="#d496a6"/><stop offset=".9" stop-color="#9d5675"/><stop offset="1" stop-color="#f8cdd8"/></linearGradient>
@@ -97,18 +97,6 @@ header nav{justify-content:flex-end}
 <div class="glass panel" id="concierge"><div class="eyebrow">03 / Beauty concierge</div><h2>Booking assistant</h2><div class="log" id="log" aria-live="polite"></div><div class="chips" id="choices"></div><form class="row" id="chatform"><input id="chatinput" placeholder="Type a reply" aria-label="Chat reply"><button class="primary">Send</button></form><div class="actions" style="margin-top:10px"><button onclick="chat('home')">Home menu</button><button onclick="whatsapp()">WhatsApp ↗</button></div><p class="notice">The concierge works here in the browser. WhatsApp opens the salon chat when a business number is configured.</p></div></section>
 </main><footer><div class="actions"><button class="text" onclick="legal('terms')">Membership & booking terms</button><button class="text" onclick="legal('privacy')">Privacy notice</button><button class="text" onclick="legal('imprint')">Imprint</button></div><p>Interactive local preview · Use fictional details. Data is saved on this browser only.</p></footer>
 <div id="overlay" class="overlay hidden"><div class="glass dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
-<div class="overlay studiooverlay hidden" id="studioOverlay"><div class="glass dialog" role="dialog" aria-modal="true" aria-label="Studio account">
-<button class="close" onclick="closeStudio()">×</button><div class="eyebrow">Owner workspace · local preview</div><h2>Studio Account</h2>
-<p class="muted">Manage appointments and opening hours on this device.</p>
-<div class="settingrow"><div><strong>Auto confirm</strong><div class="notice">Confirm available slots immediately when enabled.</div></div><input type="checkbox" id="autoConfirm" aria-label="Auto confirm appointments"></div>
-<h3>Opening schedule</h3><p class="muted">Monday to Friday, 10:00–18:00. Saturday and Sunday closed. Public holidays closed.</p>
-<label class="field" style="margin-top:12px">German federal state<select id="region"></select></label>
-<label class="field" style="margin-top:12px">Additional local holidays or closures (YYYY-MM-DD, comma separated)<input id="closures" placeholder="2027-08-08"></label>
-<p class="notice">Some holidays apply only in certain municipalities, including parts of Bavaria, Saxony and Thuringia. Add those dates above.</p><button class="primary" style="margin-top:10px" onclick="saveSchedule()">Save schedule</button><p class="status" id="scheduleStatus"></p>
-<details style="margin-top:12px"><summary>Upcoming public holidays</summary><div class="history" id="holidayList"></div></details>
-<h3 style="margin-top:20px">Appointment requests</h3><div id="desk" class="history"></div>
-<details><summary>WhatsApp settings</summary><form id="settingsform"><label class="field">WhatsApp business number (international digits)<input id="wanumber" type="tel" placeholder="49…"></label><button class="primary">Save number</button></form></details>
-</div></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -164,7 +152,7 @@ function available(date,time,service,ignoreId=''){
  let start=Number(time.slice(0,2))*60+Number(time.slice(3));if(start<600||start+svc.min>1080||start%30!==0)return false;
  return !data.bookings.some(b=>{if(b.id===ignoreId||b.date!==date||b.status==='Cancelled')return false;let other=services.find(x=>x.id===b.service);if(!other)return false;let n=Number(b.time.slice(0,2))*60+Number(b.time.slice(3));return start<n+other.min&&start+svc.min>n})
 }
-function accountAction(action){$('account').open=false;if(action==='studio')openStudio();else if(action==='profile')profile();else if(action==='bookings')upcoming();else go('club')}
+function accountAction(action){$('account').open=false;if(action==='profile')profile();else if(action==='bookings')upcoming();else go('club')}
 function profile(){
  let m=data.profile||data.member||{},email=m.email||data.lastBookingEmail||'';
  modal('<div class="eyebrow">My Account</div><h2>Personal profile</h2><p class="muted">Edit your contact details and personal information.</p><form id="profileform"><div class="fields"><label class="field full">Full name<input name="name" required maxlength="70" value="'+esc(m.name||'')+'"></label><label class="field full">Email<input name="email" type="email" required maxlength="120" value="'+esc(email)+'"></label><label class="field full">Phone<input name="phone" type="tel" maxlength="25" value="'+esc(m.phone||'')+'"></label><label class="field">Age (optional)<input name="age" type="number" min="18" max="120" value="'+esc(m.age||'')+'"></label><label class="field">Gender (optional)<select name="gender">'+['','Woman','Man','Non-binary','Self-described'].map(v=>'<option value="'+esc(v)+'" '+(v===(m.gender||'')?'selected':'')+'>'+esc(v||'Prefer not to say')+'</option>').join('')+'</select></label></div><button class="primary">Save profile</button><p class="status" id="profilestatus"></p></form>');
@@ -175,28 +163,11 @@ function profile(){
 function renderAccount(){
  let m=data.profile||data.member||{};$('accountName').textContent=m.name||'Personal profile';$('accountEmail').textContent=m.email||data.lastBookingEmail||'Add your details';
 }
-function openStudio(){
- $('studioOverlay').classList.remove('hidden');$('autoConfirm').checked=!!data.settings.autoConfirm;
- $('region').innerHTML=Object.entries(states).map(([k,v])=>'<option value="'+k+'" '+(k===data.settings.region?'selected':'')+'>'+v+'</option>').join('');
- $('closures').value=(data.settings.closures||[]).join(', ');$('scheduleStatus').textContent='';showHolidays();renderDesk()
-}
-function closeStudio(){$('studioOverlay').classList.add('hidden')}
-function showHolidays(){
- let y=Number(berlinNow().slice(0,4)),today=berlinNow().slice(0,10);
- $('holidayList').innerHTML=[y,y+1].flatMap(n=>Object.entries(holidays(n)).filter(([d])=>d>=today).sort(([a],[b])=>a.localeCompare(b)).map(([d,name])=>'<div class="entry">'+esc(d)+' · '+esc(name)+'</div>')).join('')
-}
-function saveSchedule(){
- let dates=$('closures').value.split(',').map(x=>x.trim()).filter(Boolean);
- if(dates.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(new Date(d+'T12:00:00Z').getTime())||new Date(d+'T12:00:00Z').toISOString().slice(0,10)!==d)){$('scheduleStatus').textContent='Enter valid dates in YYYY-MM-DD format.';return}
- data.settings.region=$('region').value;data.settings.closures=dates;save();showHolidays();$('scheduleStatus').textContent='Schedule saved.'
-}
-$('autoConfirm').onchange=()=>{data.settings.autoConfirm=$('autoConfirm').checked;save();$('scheduleStatus').textContent='Confirmation setting saved.'};
-$('region').onchange=()=>{$('scheduleStatus').textContent='Save schedule to apply the selected region.'};
 function save(){try{localStorage.setItem(storage,JSON.stringify(data))}catch{}renderMember();renderDesk();renderAccount()}
 function go(id){$(id).scrollIntoView({behavior:'smooth'})}
 function modal(html){$('dialog').innerHTML='<button class="close" onclick="closeModal()" aria-label="Close">×</button>'+html;$('overlay').classList.remove('hidden')}
 function closeModal(){$('overlay').classList.add('hidden')}
-$('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('studioOverlay').classList.contains('hidden')){closeStudio();return}if(e.key==='Escape'){let layers=document.querySelectorAll('body > .overlay:not(.hidden)');let top=layers[layers.length-1];if(top&&top.id!=='overlay')top.remove();else closeModal()}});
+$('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){let layers=document.querySelectorAll('body > .overlay:not(.hidden)');let top=layers[layers.length-1];if(top&&top.id!=='overlay')top.remove();else closeModal()}});
 let filter='All';
 function catalog(){ $('filters').innerHTML=categories.map(c=>'<button class="'+(c===filter?'active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('');
 $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.cat;catalog()});
@@ -217,7 +188,7 @@ function book(id){
  $('bt').innerHTML=opts.length?opts.map(t=>'<option>'+t+'</option>').join(''):'<option value="">No times available</option>';
  $('confirmbook').disabled=!opts.length;$('summary').textContent=closedReason(date)?'Closed · '+closedReason(date):svc.name+' · '+svc.min+' min · €'+svc.price+' · Berlin time. '+(data.settings.autoConfirm?'Auto confirmation enabled.':'Requires studio confirmation.')}
  $('bs').onchange=slots;$('bd').onchange=slots;slots();
- $('bookform').onsubmit=e=>{e.preventDefault();if(!$('bt').value)return;let f=Object.fromEntries(new FormData(e.target));if(!available(f.date,f.time,f.service)){slots();return}data.lastBookingEmail=f.email.trim().toLowerCase();data.bookings.push({...f,id:'B'+Date.now(),status:data.settings.autoConfirm?'Confirmed':'Requested'});save();modal('<div class="eyebrow">Booking saved</div><h2>'+(data.settings.autoConfirm?'Appointment confirmed':'Appointment requested')+'</h2><p>'+esc(services.find(x=>x.id===f.service).name)+' · '+esc(f.date)+' '+esc(f.time)+'</p><p class="notice">Saved on this device for the demo. No email was sent.</p><div class="actions"><button class="primary" onclick="closeModal()">Done</button><button onclick="upcoming()">View upcoming bookings</button></div>')};
+ $('bookform').onsubmit=e=>{e.preventDefault();if(!$('bt').value)return;let f=Object.fromEntries(new FormData(e.target));if(!available(f.date,f.time,f.service)){slots();return}data.lastBookingEmail=f.email.trim().toLowerCase();data.bookings.push({...f,price:services.find(x=>x.id===f.service).price,id:'B'+Date.now(),status:data.settings.autoConfirm?'Confirmed':'Requested'});save();modal('<div class="eyebrow">Booking saved</div><h2>'+(data.settings.autoConfirm?'Appointment confirmed':'Appointment requested')+'</h2><p>'+esc(services.find(x=>x.id===f.service).name)+' · '+esc(f.date)+' '+esc(f.time)+'</p><p class="notice">Saved on this device for the demo. No email was sent.</p><div class="actions"><button class="primary" onclick="closeModal()">Done</button><button onclick="upcoming()">View upcoming bookings</button></div>')};
 }
 function myBookings(){
  let email=data.profile?.email||data.member?.email||data.lastBookingEmail;
@@ -236,8 +207,7 @@ function renderMember(){let m=data.member,done=myBookings().filter(b=>b.status==
  let list=myBookings();$('history').innerHTML=(m||data.lastBookingEmail)?'<h3>Appointment history</h3>'+(list.length?list.map(b=>entry(b)).join(''):'<p class="muted">No appointments or sessions done yet.</p>'):'';}
 function historyView(){go('club');let list=myBookings();$('history').innerHTML='<h3>Appointment history</h3>'+(list.length?list.map(b=>entry(b)).join(''):'<p class="muted">No appointments or sessions done yet.</p>')}
 function entry(b){return '<div class="entry"><strong>'+esc(services.find(s=>s.id===b.service)?.name)+'</strong><br>'+esc(b.date)+' · '+esc(b.time)+' · '+esc(b.status)+'</div>'}
-function renderDesk(){$('desk').innerHTML=data.bookings.length?data.bookings.map(b=>'<div class="entry">'+entry(b)+(b.status==='Requested'||b.status==='Confirmed'?'<div class="actions"><button onclick="statusChange(\''+b.id+'\',\'Completed\')">Mark completed</button><button onclick="statusChange(\''+b.id+'\',\'Cancelled\')">Cancel</button>'+(b.status==='Requested'?'<button onclick="statusChange(\''+b.id+'\',\'Confirmed\')">Confirm</button>':'')+'</div>':'')+'</div>').join(''):'<p class="muted">No appointment requests yet.</p>'}
-function statusChange(id,status){let b=data.bookings.find(x=>x.id===id);if(b){if(status==='Confirmed'&&!available(b.date,b.time,b.service,b.id)){$('scheduleStatus').textContent='This slot is closed or no longer available.';return}b.status=status;save()}}
+function renderDesk(){}
 function chat(v){let choices=[],msg='';
  if(v==='home'){msg='Welcome to Lumé ✧ How can we help?';choices=[['book','Book a visit'],['catalog','Service catalogue'],['member','My membership'],['upcoming','Upcoming bookings'],['join','Become a member'],['lang','Language']]}
  else if(v==='lang'){msg='Choose language';choices=[['en','English'],['de','Deutsch']]}
@@ -260,6 +230,6 @@ function legal(kind,back=false){
  document.body.append(layer);layer.querySelector('button').onclick=()=>layer.remove();
  layer.onclick=e=>{if(e.target===layer)layer.remove()};
 }
-$('wanumber').value=config.whatsapp;$('settingsform').onsubmit=e=>{e.preventDefault();config.whatsapp=$('wanumber').value.replace(/\D/g,'');try{localStorage.setItem('lume-whatsapp-number',config.whatsapp)}catch{};chat('home')};
+window.addEventListener('storage',e=>{if(e.key===storage&&e.newValue){try{data=JSON.parse(e.newValue);renderMember();renderAccount()}catch{}}});
 $('search').oninput=catalog;catalog();renderMember();renderDesk();renderAccount();chat('home');
 </script></body></html>
