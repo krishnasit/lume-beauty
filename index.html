@@ -24,7 +24,7 @@ header nav{justify-content:flex-end}
 }
 @media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}.account .accountmenu{right:0}}
 </style></head><body>
-<header><div class="brand">Lumé<small>BEAUTY CLUB</small></div><nav><button onclick="go('services')">Services</button><button onclick="go('club')">Membership</button><button onclick="upcoming()">My bookings</button><button onclick="go('concierge')">Concierge</button><button class="primary" onclick="book()">Book a visit ↗</button><details class="account" id="account"><summary>My Account ⋯</summary><div class="accountmenu"><button onclick="accountAction(&quot;bookings&quot;)">My bookings</button><button onclick="accountAction(&quot;member&quot;)">My membership</button><button onclick="accountAction(&quot;studio&quot;)">Switch to Studio Account</button></div></details></nav></header>
+<header><div class="brand">Lumé<small>BEAUTY CLUB</small></div><nav><button onclick="go('services')">Services</button><button onclick="go('club')">Membership</button><button onclick="upcoming()">My bookings</button><button onclick="go('concierge')">Concierge</button><button class="primary" onclick="book()">Book a visit ↗</button><details class="account" id="account"><summary>My Account ⋯</summary><div class="accountmenu"><strong id="accountName">Personal profile</strong><small id="accountEmail"></small><button onclick="accountAction(&quot;profile&quot;)">View and edit profile</button><button onclick="accountAction(&quot;studio&quot;)">Switch to Studio Account</button></div></details></nav></header>
 <main><section class="hero"><div><div class="eyebrow">The beauty atelier · Berlin</div><h1>Your beauty,<br><em>elevated.</em></h1><p class="muted">Discover treatments, reserve your next visit and enjoy the privileges of the Lumé club.</p><div class="actions" style="margin-top:16px"><button class="primary" onclick="book()">Find a treatment</button><button onclick="join()">Become a member</button></div></div><div class="heroart" id="heroart"><svg viewBox="0 0 500 260" role="presentation" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="glassRose" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#fff5ed" stop-opacity=".85"/><stop offset=".13" stop-color="#ebc6cb"/><stop offset=".4" stop-color="#b46c87"/><stop offset=".7" stop-color="#d496a6"/><stop offset=".9" stop-color="#9d5675"/><stop offset="1" stop-color="#f8cdd8"/></linearGradient>
@@ -162,7 +162,17 @@ function available(date,time,service,ignoreId=''){
  let start=Number(time.slice(0,2))*60+Number(time.slice(3));if(start<600||start+svc.min>1080||start%30!==0)return false;
  return !data.bookings.some(b=>{if(b.id===ignoreId||b.date!==date||b.status==='Cancelled')return false;let other=services.find(x=>x.id===b.service);if(!other)return false;let n=Number(b.time.slice(0,2))*60+Number(b.time.slice(3));return start<n+other.min&&start+svc.min>n})
 }
-function accountAction(action){$('account').open=false;if(action==='studio')openStudio();else if(action==='bookings')upcoming();else go('club')}
+function accountAction(action){$('account').open=false;if(action==='studio')openStudio();else if(action==='profile')profile();else if(action==='bookings')upcoming();else go('club')}
+function profile(){
+ let m=data.profile||data.member||{},email=m.email||data.lastBookingEmail||'';
+ modal('<div class="eyebrow">My Account</div><h2>Personal profile</h2><p class="muted">Edit your contact details and personal information.</p><form id="profileform"><div class="fields"><label class="field full">Full name<input name="name" required maxlength="70" value="'+esc(m.name||'')+'"></label><label class="field full">Email<input name="email" type="email" required maxlength="120" value="'+esc(email)+'"></label><label class="field full">Phone<input name="phone" type="tel" maxlength="25" value="'+esc(m.phone||'')+'"></label><label class="field">Age (optional)<input name="age" type="number" min="18" max="120" value="'+esc(m.age||'')+'"></label><label class="field">Gender (optional)<select name="gender">'+['','Woman','Man','Non-binary','Self-described'].map(v=>'<option value="'+esc(v)+'" '+(v===(m.gender||'')?'selected':'')+'>'+esc(v||'Prefer not to say')+'</option>').join('')+'</select></label></div><button class="primary">Save profile</button><p class="status" id="profilestatus"></p></form>');
+ $('profileform').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),oldEmail=String(m.email||email).trim().toLowerCase();f.name=f.name.trim();f.email=f.email.trim().toLowerCase();if(!f.name)return;
+ data.profile=f;if(data.member){Object.assign(data.member,f)}if(oldEmail){data.bookings.forEach(b=>{if(String(b.email||'').trim().toLowerCase()===oldEmail){b.email=f.email;b.name=f.name}});if(data.lastBookingEmail===oldEmail)data.lastBookingEmail=f.email}
+ save();$('profilestatus').textContent='Profile saved on this browser.'};
+}
+function renderAccount(){
+ let m=data.profile||data.member||{};$('accountName').textContent=m.name||'Personal profile';$('accountEmail').textContent=m.email||data.lastBookingEmail||'Add your details';
+}
 function openStudio(){
  $('studioOverlay').classList.remove('hidden');$('autoConfirm').checked=!!data.settings.autoConfirm;
  $('region').innerHTML=Object.entries(states).map(([k,v])=>'<option value="'+k+'" '+(k===data.settings.region?'selected':'')+'>'+v+'</option>').join('');
@@ -180,7 +190,7 @@ function saveSchedule(){
 }
 $('autoConfirm').onchange=()=>{data.settings.autoConfirm=$('autoConfirm').checked;save();$('scheduleStatus').textContent='Confirmation setting saved.'};
 $('region').onchange=()=>{$('scheduleStatus').textContent='Save schedule to apply the selected region.'};
-function save(){try{localStorage.setItem(storage,JSON.stringify(data))}catch{}renderMember();renderDesk()}
+function save(){try{localStorage.setItem(storage,JSON.stringify(data))}catch{}renderMember();renderDesk();renderAccount()}
 function go(id){$(id).scrollIntoView({behavior:'smooth'})}
 function modal(html){$('dialog').innerHTML='<button class="close" onclick="closeModal()" aria-label="Close">×</button>'+html;$('overlay').classList.remove('hidden')}
 function closeModal(){$('overlay').classList.add('hidden')}
@@ -193,12 +203,12 @@ function join(){
  if(data.member){go('club');return}
  modal('<div class="eyebrow">Lumé club</div><h2>Become a member</h2><p class="muted">A free membership with a surprise after 10 completed sessions.</p><form id="joinform"><div class="fields"><label class="field full">Full name<input name="name" required maxlength="70" autocomplete="name"></label><label class="field full">Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label><label class="field full">Phone<input type="tel" name="phone" required minlength="7" maxlength="25" autocomplete="tel"></label><label class="field">Age (optional)<input type="number" name="age" min="18" max="120" placeholder="Optional"></label><label class="field">Gender (optional)<select name="gender"><option value="">Prefer not to say</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Self-described</option></select></label><label class="field full">Referral code (optional)<input name="ref" maxlength="24"></label></div><p class="notice">Age and gender are optional. Read the <button type="button" class="text" id="readterms">membership terms</button> and <button type="button" class="text" id="readprivacy">privacy notice</button> before joining.</p><label class="check"><input type="checkbox" required name="terms"><span>I accept the membership terms and acknowledge the privacy notice.</span></label><button class="primary" type="submit">Create membership ✧</button></form>');
  $('readterms').onclick=()=>legal('terms',true);$('readprivacy').onclick=()=>legal('privacy',true);
- $('joinform').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));data.member={name:f.name.trim(),email:f.email.trim().toLowerCase(),phone:f.phone,age:f.age,gender:f.gender,ref:f.ref,code:'LC'+Math.random().toString(36).slice(2,9).toUpperCase(),accepted:new Date().toISOString(),termsVersion:'draft-1'};save();closeModal();go('club')};
+ $('joinform').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));data.member={name:f.name.trim(),email:f.email.trim().toLowerCase(),phone:f.phone,age:f.age,gender:f.gender,ref:f.ref,code:'LC'+Math.random().toString(36).slice(2,9).toUpperCase(),accepted:new Date().toISOString(),termsVersion:'draft-1'};data.profile={name:data.member.name,email:data.member.email,phone:data.member.phone,age:data.member.age,gender:data.member.gender};save();closeModal();go('club')};
 }
 function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function book(id){
  let s=services.find(x=>x.id===id)||services[0],tom=new Date(berlinNow().slice(0,10)+'T12:00:00Z');tom.setUTCDate(tom.getUTCDate()+1);while(closedReason(tom.toISOString().slice(0,10)))tom.setUTCDate(tom.getUTCDate()+1);
- modal('<div class="eyebrow">Appointment desk</div><h2>Book a visit</h2><form id="bookform"><div class="fields"><label class="field full">Treatment<select name="service" id="bs">'+services.map(x=>'<option value="'+x.id+'" '+(x.id===s.id?'selected':'')+'>'+esc(x.name)+' · €'+x.price+' · '+x.min+' min</option>').join('')+'</select></label><label class="field">Date<input name="date" id="bd" type="date" min="'+berlinNow().slice(0,10)+'" value="'+tom.toISOString().slice(0,10)+'" required></label><label class="field">Time<select name="time" id="bt" required></select></label><label class="field full">Name<input name="name" required value="'+esc(data.member?.name||'')+'"></label><label class="field full">Email<input name="email" type="email" required value="'+esc(data.member?.email||'')+'"></label></div><p class="notice" id="summary"></p><label class="check"><input type="checkbox" required><span>I accept the <button type="button" class="text" id="bookterms">appointment terms</button> and acknowledge the <button type="button" class="text" id="bookprivacy">privacy notice</button>.</span></label><button class="primary" id="confirmbook">Request appointment</button><div class="status" id="bookstatus"></div></form>');
+ modal('<div class="eyebrow">Appointment desk</div><h2>Book a visit</h2><form id="bookform"><div class="fields"><label class="field full">Treatment<select name="service" id="bs">'+services.map(x=>'<option value="'+x.id+'" '+(x.id===s.id?'selected':'')+'>'+esc(x.name)+' · €'+x.price+' · '+x.min+' min</option>').join('')+'</select></label><label class="field">Date<input name="date" id="bd" type="date" min="'+berlinNow().slice(0,10)+'" value="'+tom.toISOString().slice(0,10)+'" required></label><label class="field">Time<select name="time" id="bt" required></select></label><label class="field full">Name<input name="name" required value="'+esc(data.profile?.name||data.member?.name||'')+'"></label><label class="field full">Email<input name="email" type="email" required value="'+esc(data.profile?.email||data.member?.email||'')+'"></label></div><p class="notice" id="summary"></p><label class="check"><input type="checkbox" required><span>I accept the <button type="button" class="text" id="bookterms">appointment terms</button> and acknowledge the <button type="button" class="text" id="bookprivacy">privacy notice</button>.</span></label><button class="primary" id="confirmbook">Request appointment</button><div class="status" id="bookstatus"></div></form>');
  $('bookterms').onclick=()=>legal('terms',true);$('bookprivacy').onclick=()=>legal('privacy',true);
  function slots(){let svc=services.find(x=>x.id===$('bs').value),date=$('bd').value,opts=[];
  for(let m=600;m+svc.min<=1080;m+=30){let t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(available(date,t,svc.id))opts.push(t)}
@@ -208,7 +218,7 @@ function book(id){
  $('bookform').onsubmit=e=>{e.preventDefault();if(!$('bt').value)return;let f=Object.fromEntries(new FormData(e.target));if(!available(f.date,f.time,f.service)){slots();return}data.lastBookingEmail=f.email.trim().toLowerCase();data.bookings.push({...f,id:'B'+Date.now(),status:data.settings.autoConfirm?'Confirmed':'Requested'});save();modal('<div class="eyebrow">Booking saved</div><h2>'+(data.settings.autoConfirm?'Appointment confirmed':'Appointment requested')+'</h2><p>'+esc(services.find(x=>x.id===f.service).name)+' · '+esc(f.date)+' '+esc(f.time)+'</p><p class="notice">Saved on this device for the demo. No email was sent.</p><div class="actions"><button class="primary" onclick="closeModal()">Done</button><button onclick="upcoming()">View upcoming bookings</button></div>')};
 }
 function myBookings(){
- let email=data.member?.email||data.lastBookingEmail;
+ let email=data.profile?.email||data.member?.email||data.lastBookingEmail;
  return email?data.bookings.filter(b=>String(b.email||'').trim().toLowerCase()===email):[];
 }
 function upcoming(){
@@ -249,5 +259,5 @@ function legal(kind,back=false){
  layer.onclick=e=>{if(e.target===layer)layer.remove()};
 }
 $('wanumber').value=config.whatsapp;$('settingsform').onsubmit=e=>{e.preventDefault();config.whatsapp=$('wanumber').value.replace(/\D/g,'');try{localStorage.setItem('lume-whatsapp-number',config.whatsapp)}catch{};chat('home')};
-$('search').oninput=catalog;catalog();renderMember();renderDesk();chat('home');
+$('search').oninput=catalog;catalog();renderMember();renderDesk();renderAccount();chat('home');
 </script></body></html>
