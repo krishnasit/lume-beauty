@@ -1,0 +1,174 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kiez Cuts booking demo</title>
+<meta name="claude:search" content="Demo booking system for a fictional barbershop in German and English, with a dark glass lounge look and barber pole. Customers book, collect stamps, use referral codes and join a waitlist; the shop view takes walk-ins, refills cancellations and alerts opted-in customers to gaps. Nothing is sent or saved.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one column of frosted panels over a CSS-drawn barber lounge */
+:root{color-scheme:dark;--bg:#140e0b;--ink:#f6ecdd;--mute:#c4b09a;--gold:#e0b56a;--line:rgba(224,181,106,.32);--glass:rgba(255,240,220,.07);--solid:#2a1c14;--red:#c4453a;--blue:#3d68a8}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 8%,rgba(240,166,76,.38),transparent 34rem),radial-gradient(circle at 92% 38%,rgba(196,69,58,.24),transparent 28rem),radial-gradient(circle at 20% 95%,rgba(61,104,168,.22),transparent 30rem),repeating-linear-gradient(90deg,#1b120d 0 3.4rem,#21160f 3.4rem 3.5rem,#170f0b 3.5rem 7rem,#0e0907 7rem 7.1rem)}
+main{max-width:36rem;margin:0 auto;padding-block:24px 56px;display:grid;gap:16px}
+main>*{min-width:0}
+header{display:flex;align-items:center;gap:14px}
+h1{font:400 2.3rem/1.05 'Rye',Georgia,serif;color:var(--gold);margin:0;text-shadow:0 0 24px rgba(240,166,76,.45)}
+h2{font:400 1.05rem 'Rye',Georgia,serif;color:var(--gold);margin:0;letter-spacing:.03em}
+.pole{flex:none;width:22px;height:76px;border-radius:11px;border:3px solid var(--gold);background:repeating-linear-gradient(135deg,var(--red) 0 8px,#f6ecdd 8px 16px,var(--blue) 16px 24px,#f6ecdd 24px 32px);background-size:100% 45.25px;animation:spin 1.6s linear infinite}
+@keyframes spin{to{background-position:0 45.25px}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}}
+.grow{flex:1;min-width:0}
+small,.mute{color:var(--mute);font-size:.85rem;margin:0}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.glass>*{min-width:0}
+button{font:500 .95rem 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;min-width:0;transition:border-color .2s,background .2s}
+button:hover:not(:disabled){border-color:var(--gold);background:rgba(224,181,106,.14)}
+button[aria-pressed="true"],button.go{background:rgba(224,181,106,.3);border-color:var(--gold);box-shadow:0 0 18px rgba(224,181,106,.3)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:8px;font-variant-numeric:tabular-nums}
+.stack{display:grid;gap:8px}
+.wide{display:flex;justify-content:space-between;gap:12px;text-align:left;border-radius:14px;font-variant-numeric:tabular-nums}
+.busy{background:rgba(224,181,106,.18)}
+.dash{border-style:dashed}
+input,select{width:100%;font:16px 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:11px}
+label{display:grid;gap:4px;font-size:.9rem}
+label.chk{display:flex;gap:10px;align-items:start}
+label.chk input{width:auto;margin-top:5px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:17rem}
+.stamp{aspect-ratio:1;border-radius:50%;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:.8rem}
+.stamp.on{background:var(--gold);color:#241608;border-style:solid;font-weight:700}
+.err{color:#ff9d8f;margin:0}
+.msg{border-top:1px solid var(--line);padding-top:8px;font-size:.9rem;overflow-wrap:anywhere}
+</style>
+<div class="bg" aria-hidden="true"></div>
+<main>
+<header><div class="pole" aria-hidden="true"></div><div class="grow"><h1>Kiez Cuts</h1><small id="sub"></small></div><button id="lang" type="button"></button></header>
+<nav class="row" id="tabs"></nav>
+<div id="view" class="stack" style="gap:16px"></div>
+<small id="foot"></small>
+</main>
+<script>
+let L="de";
+const t=(de,en)=>L==="de"?de:en;
+const SV=[{de:"Haarschnitt",en:"Haircut",p:25,n:1},{de:"Bart",en:"Beard",p:15,n:1},{de:"Schnitt + Bart",en:"Cut + beard",p:35,n:2}],B=["Emre","Luca","Sami"];
+const slots=[];for(let m=600;m<1200;m+=30)slots.push(m);
+const hm=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const key=d=>d.getMonth()+1+"-"+d.getDate();
+const at=(d,m)=>{const x=new Date(d);x.setHours(m/60|0,m%60,0,0);return x};
+const endOf=d=>["12-24","12-31"].includes(key(d))?840:1200;
+const days=[];for(let d=new Date();days.length<6;d.setDate(d.getDate()+1)){const x=at(d,0);if(x.getDay()&&!["12-25","12-26","1-1"].includes(key(x))&&at(x,endOf(x)-30)>new Date())days.push(x)}
+const fmt=i=>days[i].toLocaleDateString(t("de-DE","en-GB"),{weekday:"short",day:"numeric",month:"short"});
+const data={},sheet=(d,b)=>data[d+"|"+b]||(data[d+"|"+b]={});
+const cust={"max@demo.de":{name:"Max",stamps:10,credit:0,code:"MAX5"},"jonas@demo.de":{name:"Jonas",stamps:6,credit:0,code:"JONAS5"}};
+let waitlist=[{name:"Kerem",d:0},{name:"Paul",d:0}],subs=["Kerem","Paul","Ben","Omar"],outbox=[],alerted={};
+function put(d,b,i,o){for(let k=0;k<o.n;k++)sheet(d,b)[i+k]=k?{of:i}:o}
+[[0,0,2,"Jonas",0,"jonas@demo.de"],[0,0,8,"Mehmet",2],[0,1,5,"David",1],[1,2,3,"Ali",0]].forEach(([d,b,i,name,s,email])=>put(d,b,i,{name,s,n:SV[s].n,email,off:0}));
+const say=(to,de,en)=>outbox.unshift({to,de,en});
+function fits(d,b,i,n){for(let k=0;k<n;k++){const m=slots[i+k];if(m===undefined||m>=endOf(days[d])||sheet(d,b)[i+k]||at(days[d],m)<=new Date())return false}return true}
+const free=(d,b)=>slots.map((_,i)=>i).filter(i=>fits(d,b,i,1));
+let tab="book",sel={s:0,b:0,d:0,t:null},f={name:"",email:"",phone:"",code:"",notify:false,facial:false},done=null,err="",open=null,note="",disc=false,cardMail="max@demo.de";
+function el(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k.startsWith("on"))e[k]=v;else if(k==="class")e.className=v;else e.setAttribute(k,v)}e.append(...kids.filter(x=>x!=null&&x!==false&&x!==""));return e}
+const btn=(txt,on,x={})=>el("button",{type:"button",onclick:on,...x},...[].concat(txt));
+const pick=(txt,on,fn,x={})=>btn(txt,()=>{fn();render()},{"aria-pressed":String(on),...x});
+const panel=(h,...k)=>el("section",{class:"glass"},h?el("h2",{},h):null,...k);
+const input=(k,label,type="text")=>{const i=el("input",{id:"f-"+k,type});i.value=f[k];i.oninput=()=>f[k]=i.value;return el("label",{},label,i)};
+const check=(k,label)=>{const i=el("input",{id:"c-"+k,type:"checkbox"});i.checked=f[k];i.onchange=()=>{f[k]=i.checked;sel.t=null;render()};return el("label",{class:"chk"},i,el("span",{},label))};
+const dayRow=()=>el("div",{class:"row"},...days.map((_,i)=>pick(fmt(i),sel.d===i,()=>{sel.d=i;sel.t=null;open=null;note=""})));
+const barbRow=()=>el("div",{class:"row"},...B.map((n,i)=>pick(n,sel.b===i,()=>{sel.b=i;sel.t=null;open=null;note=""})));
+const mail=()=>f.email.trim().toLowerCase();
+
+function bookView(v){
+ if(done){v.append(panel(t("Gebucht ✓","Booked ✓"),el("div",{},`${done.what} · ${B[done.b]} · ${fmt(done.d)}, ${hm(slots[done.t])}`),el("strong",{},`${done.price} €`),
+  el("p",{class:"mute"},t(`Teile deinen Code ${done.code}: 5 € für dich und deinen Freund.`,`Share your code ${done.code}: €5 for you and your friend.`)),
+  btn(t("Neuer Termin","Book another"),()=>{done=null;sel.t=null;render()},{class:"go"})));return}
+ const c=cust[mail()],facial=f.facial&&c&&c.stamps>=10,n=SV[sel.s].n+(facial?1:0);
+ const times=slots.map((m,i)=>[m,i]).filter(([m])=>m<endOf(days[sel.d])),any=times.some(([,i])=>fits(sel.d,sel.b,i,n));
+ v.append(
+  panel(t("Leistung","Service"),...SV.map((s,i)=>pick([el("span",{},s[L]),el("span",{},`${s.n*30} min · ${s.p} €`)],sel.s===i,()=>{sel.s=i;sel.t=null},{class:"wide"}))),
+  panel("Barber",barbRow()),
+  panel(t("Tag und Uhrzeit","Day and time"),dayRow(),el("div",{class:"grid"},...times.map(([m,i])=>pick(hm(m),sel.t===i,()=>sel.t=i,fits(sel.d,sel.b,i,n)?{}:{disabled:""}))),any?null:el("p",{class:"mute"},t("Nichts frei an diesem Tag.","Nothing free on this day.")),
+   btn(t("Auf die Warteliste für diesen Tag","Join the waitlist for this day"),()=>{if(!f.name.trim()){err=t("Für die Warteliste bitte unten den Vornamen eintragen.","Enter your first name below to join the waitlist.");note=""}else{waitlist.push({name:f.name.trim(),d:sel.d});err="";note=t(`Du stehst auf der Warteliste für ${fmt(sel.d)}.`,`You're on the waitlist for ${fmt(sel.d)}.`)}render()}),note?el("p",{role:"status"},note):null),
+  panel(t("Deine Daten","Your details"),input("name",t("Vorname","First name")),input("email",t("E-Mail","Email"),"email"),input("phone",t("Handy (freiwillig)","Mobile (optional)"),"tel"),input("code",t("Freundescode (freiwillig)","Friend's code (optional)")),
+   c&&c.stamps>=10?check("facial",t("Gratis-Facial einlösen (+30 Min.)","Redeem free facial (+30 min)")):null,
+   check("notify",t("Sagt mir Bescheid, wenn Termine frei sind (höchstens 1× am Tag, jederzeit abbestellbar).","Tell me about free slots (at most once a day, unsubscribe any time).")),
+   err?el("p",{class:"err",role:"alert"},err):null,
+   btn(t("Verbindlich buchen","Confirm booking"),()=>{
+    const name=f.name.trim(),code=f.code.trim().toUpperCase(),ref=Object.entries(cust).find(([,x])=>x.code===code);
+    err="";note="";
+    if(sel.t===null||!fits(sel.d,sel.b,sel.t,n)||!name||!/^\S+@\S+\.\S+$/.test(mail()))err=t("Bitte Uhrzeit wählen und Vorname sowie gültige E-Mail eingeben.","Pick a time and enter your first name and a valid email.");
+    else if(code&&(!ref||ref[0]===mail()||cust[mail()]))err=t("Code ungültig. Er gilt nur für neue Kunden.","Invalid code. It only works for new customers.");
+    if(err)return render();
+    const me=cust[mail()]||(cust[mail()]={name,stamps:0,credit:0,code:name.toUpperCase().replace(/\W/g,"")+(Object.keys(cust).length+5)});
+    let off=ref?5:Math.min(me.credit,SV[sel.s].p);if(!ref)me.credit-=off;
+    if(facial)me.stamps-=10;
+    const what=SV[sel.s][L]+(facial?" + Facial":"");
+    put(sel.d,sel.b,sel.t,{name,s:sel.s,n,email:mail(),off,ref:ref&&ref[0]});
+    if(f.notify&&!subs.includes(name))subs.push(name);
+    say(name,`Bestätigt: ${fmt(sel.d)}, ${hm(slots[sel.t])} bei ${B[sel.b]}. Erinnerung folgt 24 Std. vorher, wenn noch Zeit ist.`,`Confirmed: ${fmt(sel.d)}, ${hm(slots[sel.t])} with ${B[sel.b]}. A reminder follows 24h before, if there is time.`);
+    done={...sel,what,price:SV[sel.s].p-off,code:me.code};f={name:"",email:"",phone:"",code:"",notify:false,facial:false};render();scrollTo(0,0)},{class:"go"})));
+}
+
+function cardView(v){
+ const i=el("input",{id:"card-mail",type:"email","aria-label":t("E-Mail","Email")});i.value=cardMail;i.onchange=()=>{cardMail=i.value.trim().toLowerCase();render()};
+ const c=cust[cardMail];
+ v.append(panel(t("Stempelkarte","Stamp card"),el("small",{},t("Beispiel: max@demo.de oder jonas@demo.de","Try max@demo.de or jonas@demo.de")),i,btn(t("Karte zeigen","Show card"),()=>{cardMail=i.value.trim().toLowerCase();render()}),
+  c?el("div",{class:"stamps"},...Array.from({length:10},(_,k)=>el("div",{class:"stamp"+(k<c.stamps?" on":"")},k<c.stamps?"✂":String(k+1)))):el("p",{},t("Noch keine Karte. Sie startet mit deiner ersten Buchung.","No card yet. It starts with your first booking.")),
+  c?el("p",{},c.stamps>=10?t("Dein Gratis-Facial wartet. Beim Buchen einlösen.","Your free facial is ready. Redeem it when you book."):t(`Noch ${10-c.stamps} bezahlte Haarschnitte bis zum Gratis-Facial.`,`${10-c.stamps} more paid haircuts until your free facial.`)):null),
+ c?panel(t("Freunde werben","Refer a friend"),el("h2",{},c.code),el("p",{},t(`Dein Freund spart 5 €. Du bekommst 5 € Guthaben nach seinem ersten bezahlten Besuch. Guthaben: ${c.credit} €`,`Your friend saves €5. You get €5 credit after their first paid visit. Credit: €${c.credit}`))):"");
+}
+
+function offer(d,b,i){
+ const list=waitlist.filter(w=>w.d===d);
+ if(!list.length)return t("Storniert. Niemand auf der Warteliste.","Cancelled. Nobody is on the waitlist.");
+ sheet(d,b)[i]={offer:true,n:1};
+ list.forEach(w=>say(w.name,`Frei geworden: ${fmt(d)}, ${hm(slots[i])} bei ${B[b]}. Wer zuerst bestätigt, bekommt den Termin.`,`Just freed up: ${fmt(d)}, ${hm(slots[i])} with ${B[b]}. First to confirm gets it.`));
+ return t(`Storniert. ${list.length} Leute auf der Warteliste benachrichtigt.`,`Cancelled. ${list.length} people on the waitlist notified.`);
+}
+
+function shopView(v){
+ const sh=sheet(sel.d,sel.b),end=endOf(days[sel.d]);
+ const list=B.flatMap((_,b)=>Object.values(sheet(sel.d,b))).filter(o=>o.name);
+ const gaps=B.flatMap((n,b)=>free(sel.d,b).map(i=>[slots[i],n])).sort((a,c)=>a[0]-c[0]);
+ v.append(panel(t("Tagesplan","Day sheet"),dayRow(),barbRow(),el("strong",{},t(`Ganzer Laden: ${list.length} Termine · ${list.reduce((a,o)=>a+SV[o.s].p-o.off,0)} € geplant`,`Whole shop: ${list.length} bookings · €${list.reduce((a,o)=>a+SV[o.s].p-o.off,0)} booked`)),note?el("p",{role:"status"},note):null));
+ const rows=slots.map((m,i)=>{
+  const o=sh[i];if(m>=end||(o&&o.of!==undefined))return null;
+  const label=!o?t("frei + eintragen","free + add"):o.brk?t("Pause","Break"):o.offer?t("angeboten an Warteliste","offered to waitlist"):`${o.name}${o.src?" ("+o.src+")":""} · ${SV[o.s][L]}${o.paid?" ✓":""}`;
+  const row=btn([el("span",{},hm(m)),el("span",{},label)],()=>{open=open===i?null:i;note="";f.name=f.phone="";render()},{class:"wide"+(o?o.brk||o.offer?" dash":" busy":"")});
+  if(open!==i)return row;
+  const shut=()=>{open=null;render()};let box;
+  if(!o){
+   const sv=el("select",{id:"m-s","aria-label":t("Leistung","Service")},...SV.map((s,k)=>el("option",{value:k},`${s[L]} (${s.n*30} min)`))),src=el("select",{id:"m-src","aria-label":t("Art","Type")},el("option",{},t("Anruf","Phone")),el("option",{},"Walk-in"));
+   box=el("div",{class:"stack"},input("name","Name"),input("phone",t("Handy (freiwillig)","Mobile (optional)"),"tel"),sv,src,el("div",{class:"row"},
+    btn(t("Eintragen","Add"),()=>{const s=+sv.value,walk=src.selectedIndex===1;let ok=true;for(let k=0;k<SV[s].n;k++)if(slots[i+k]===undefined||slots[i+k]>=end||sh[i+k])ok=false;
+     if(!ok){note=t("Nicht genug Zeit für diese Leistung.","Not enough time for this service.");return render()}
+     put(sel.d,sel.b,i,{name:f.name.trim()||src.value,s,n:SV[s].n,off:0,src:src.value});shut()},{class:"go"}),
+    btn(t("Pause","Break"),()=>{put(sel.d,sel.b,i,{brk:true,n:1});shut()})));
+  }else if(o.offer)box=el("div",{class:"row"},...waitlist.filter(w=>w.d===sel.d).map(w=>btn(t(`${w.name} bestätigt (Simulation)`,`${w.name} confirms (simulate)`),()=>{put(sel.d,sel.b,i,{name:w.name,s:0,n:1,off:0});waitlist=waitlist.filter(x=>x!==w);note=t(`${w.name} hat den Termin.`,`${w.name} got the slot.`);shut()},{class:"go"})),btn(t("Angebot beenden","Withdraw offer"),()=>{delete sh[i];shut()}));
+  else if(o.brk)box=btn(t("Pause aufheben","Remove break"),()=>{delete sh[i];shut()});
+  else box=el("div",{class:"row"},
+   o.paid?null:btn(t("Als bezahlt markieren","Mark as paid"),()=>{o.paid=true;const c=cust[o.email];if(c&&o.s!==1)c.stamps++;if(o.ref&&cust[o.ref])cust[o.ref].credit+=5;note=t("Bezahlt. Stempel und Werbebonus gutgeschrieben, falls fällig.","Paid. Stamp and referral credit added where due.");shut()},{class:"go"}),
+   o.paid?null:btn(t("Stornieren","Cancel booking"),()=>{for(let k=0;k<o.n;k++)delete sh[i+k];say(o.name,"Dein Termin wurde storniert.","Your booking was cancelled.");note=offer(sel.d,sel.b,i);shut()}));
+  return el("div",{class:"stack"},row,box)});
+ v.append(panel(B[sel.b],...rows));
+ const msg=()=>{const x=gaps.slice(0,3).map(([m,n])=>`${hm(m)} ${n}`).join(", ");return{de:`Noch frei am ${fmt(sel.d)}: ${x}.${disc?" Heute 5 € Rabatt.":""} Abmelden: STOP`,en:`Still free on ${fmt(sel.d)}: ${x}.${disc?" €5 off.":""} Unsubscribe: STOP`}};
+ const chk=el("input",{id:"disc",type:"checkbox"});chk.checked=disc;chk.onchange=()=>{disc=chk.checked;render()};
+ v.append(panel(t("Freie Plätze füllen","Fill empty slots"),el("small",{},t(`${gaps.length} freie Plätze · ${subs.length} Kunden mit Einwilligung`,`${gaps.length} free slots · ${subs.length} opted-in customers`)),el("p",{},gaps.length?msg()[L]:t("Alles voll.","Fully booked.")),el("label",{class:"chk"},chk,el("span",{},t("5 € Rabatt anbieten","Offer €5 off"))),
+  btn(alerted[sel.d]?t("Für diesen Tag schon gesendet","Already sent for this day"):t("An Abonnenten senden","Send to subscribers"),()=>{const m=msg();say(subs.join(", "),m.de,m.en);alerted[sel.d]=true;render()},alerted[sel.d]||!gaps.length?{disabled:""}:{class:"go"})));
+ v.append(panel(t("Nachrichten (simuliert)","Messages (simulated)"),...(outbox.length?outbox.slice(0,8).map(m=>el("div",{class:"msg"},el("strong",{},m.to+": "),m[L])):[el("p",{class:"mute"},t("Noch nichts gesendet. Storniere einen Termin oder sende freie Plätze.","Nothing sent yet. Cancel a booking or send free slots."))])));
+}
+
+const TABS=[["book",()=>t("Buchen","Book"),bookView],["card",()=>t("Meine Vorteile","My rewards"),cardView],["shop",()=>t("Für den Laden","Shop view"),shopView]];
+function render(){
+ const v=document.getElementById("view");v.replaceChildren();document.documentElement.lang=L;
+ document.getElementById("sub").textContent=t("Barber Lounge · Demo, erfundener Laden in Berlin","Barber lounge · demo of a fictional Berlin shop");
+ document.getElementById("foot").textContent=t("Demo: Namen, Preise und Termine sind Beispiele. Nichts wird gespeichert oder verschickt.","Demo: names, prices and bookings are examples. Nothing is saved or sent.");
+ const lb=document.getElementById("lang");lb.textContent=t("EN","DE");lb.onclick=()=>{L=L==="de"?"en":"de";note=err="";render()};
+ document.getElementById("tabs").replaceChildren(...TABS.map(([k,n])=>pick(n(),tab===k,()=>{tab=k;open=null;note=err=""})));
+ TABS.find(x=>x[0]===tab)[2](v);
+}
+render();
+</script>
+
+</body></html>
